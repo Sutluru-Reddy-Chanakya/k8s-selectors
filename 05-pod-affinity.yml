@@ -7,7 +7,7 @@ metadata:
 spec:
   containers:
   - name: nginx
-    image: nginx 
+    image: nginx
 ---
 apiVersion: v1
 kind: Pod
@@ -16,9 +16,9 @@ metadata:
   labels:
     tier: backend
 spec:
- affinity:
+  affinity:
     podAffinity:
-    #hardrule
+      # hardrule
       requiredDuringSchedulingIgnoredDuringExecution:
       - labelSelector:
           matchExpressions:
@@ -27,8 +27,6 @@ spec:
             values:
             - database
         topologyKey: kubernetes.io/hostname
-containers:
+  containers:
   - name: nginx
-    image: nginx 
-
-    
+    image: nginx
